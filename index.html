@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guía de Normativa Roleplay — (Sin ejemplos vida real)</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+         background: linear-gradient(135deg,#0f172a,#1e293b,#0f172a); color: white; min-height:100vh; padding:2rem 1rem; }
+  .container { max-width:1200px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:3rem; }
+  .header h1 { font-size:2.5rem; font-weight:700;
+                background:linear-gradient(to right,#60a5fa,#a78bfa);
+                -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+                margin-bottom:1rem; }
+  .header .subtitle { color:#94a3b8; font-size:1.125rem; margin-bottom:0.5rem; }
+  .header .info { color:#64748b; font-size:0.875rem; }
+  .search-container { position:relative; margin-bottom:2rem; }
+  .search-input { width:100%; background:#1e293b; border:1px solid #334155; border-radius:0.5rem;
+                   padding:0.75rem 1rem; color:white; font-size:1rem; outline:none; }
+  .search-input:focus { border-color:#3b82f6; }
+  .sections { display:flex; flex-direction:column; gap:1rem; }
+  .section { background:#1e293b; border:1px solid #334155; border-radius:0.5rem; overflow:hidden; }
+  .section-header { display:flex; align-items:center; justify-content:space-between; padding:1.25rem; cursor:pointer; }
+  .section-header:hover { background:#2d3748; }
+  .section-content { display:none; border-top:1px solid #334155; padding:1.25rem; background:#0f172a; }
+  .section.expanded .section-content { display:block; }
+  .item { background:#1e293b; border:1px solid #475569; border-radius:0.5rem; padding:1.25rem; margin-bottom:1rem; }
+  .item-title { font-size:1.25rem; font-weight:700; color:#60a5fa; margin-bottom:1rem; }
+  .info-block { background:#1e293b; border-left:4px solid; border-radius:0.5rem; padding:1rem; margin-bottom:1rem; }
+  .info-block.concept { border-left-color:#3b82f6; }
+  .info-block.game-example { border-left-color:#8b5cf6; }
+  .info-block-title { font-weight:600; margin-bottom:0.25rem; }
+  .info-block.concept .info-block-title { color:#93c5fd; }
+  .info-block.game-example .info-block-title { color:#c4b5fd; }
+  .info-block-content { color:#cbd5e1; line-height:1.6; white-space:pre-line; }
+  .footer { margin-top:2rem; text-align:center; color:#64748b; font-size:0.875rem; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Guía de Normativa Roleplay</h1>
+      <p class="subtitle">Aprende las reglas (sin ejemplos de la vida real)</p>
+      <div class="info">💡 Cada regla incluye explicación + ejemplo en juego</div>
+    </div>
+
+    <div class="search-container">
+      <input id="searchInput" class="search-input" placeholder="Buscar reglas, comandos o conceptos..." />
+    </div>
+
+    <div id="sectionsContainer" class="sections"></div>
+
+    <div class="footer">
+      💡 Usa la barra de búsqueda para encontrar reglas específicas<br>
+      Haz clic en cada sección para ver los ejemplos en juego
+    </div>
+  </div>
+
+  <script>
+    // Cleaned sections data (sin campos realLife)
+    const sections = [
+    {
+      id: "basics",
+      title: "Conceptos Básicos",
+      color: "bg-blue-500",
+      items: [
+        {
+          title: "In Character (IC)",
+          concept: "Todo lo que ocurre dentro del mundo del juego y que tu personaje experimenta como parte de su historia.",
+          gameExample: "✅ Correcto: Tu personaje es mecánico y hablas sobre reparar coches, cobras por tus servicios.\n❌ Incorrecto: Hablar sobre el lag del servidor o mencionar que eres streamer mientras estás trabajando."
+        },
+        {
+          title: "Out of Character (OOC)",
+          concept: "Es todo lo que haces o dices fuera del rol de tu personaje. En este modo hablas como jugador, no como tu personaje dentro del mundo del juego.",
+          gameExample: "✅ Correcto: Usar Discord para coordinar horarios, resolver dudas o hablar de problemas técnicos.\n❌ Incorrecto: Utilizar información que viste en un stream de otro jugador para encontrar su escondite o tomar decisiones dentro del rol."
+        },   
+        {     
+          title: "IDP (Interpretación de Personaje)",
+          concept: "Es la capacidad de desarrollar y mantener una personalidad coherente para tu personaje. Incluye su historia, motivaciones, forma de hablar, reacciones y decisiones que toma.",
+          gameExample: "❌ IDP MALA (ser IDP):\n• Tu personaje es un abogado serio, pero actúa como un pandillero sin razón\n• Cambias la personalidad de tu personaje según te convenga\n\n✅ IDP BUENA:\n• Si eres médico pacifista, evitas los conflictos violentos\n• Si eres criminal, desconfías de la policía"
+        },
+        {
+          title: "Uso de /me y /do",
+          concept: "/me describe acciones físicas que el juego no puede mostrar. \n/do describe el resultado o pide confirmación de una acción.",
+          gameExample: "✅ CORRECTOS: \n• /me Revisa el motor del coche con atención\n• /do ¿Qué encuentra en el motor?\n❌ INCORRECTOS: \n• /me Encuentra mágicamente las llaves perdidas (no puedes inventar cosas convenientes)\n• /do El policía no me ve aunque esté delante de él (no puedes controlar a otros)"
+        }
+      ]
+    },
+    {
+      id: "violations",
+      title: "Violaciones Comunes",
+      color: "bg-red-500",
+      items: [
+        {
+          title: "Meta Gaming (MG)",
+          concept: "Usar información que TÚ como jugador sabes, pero tu PERSONAJE no debería saber.",
+          gameExample: "❌ Ver en un stream que tu amigo está escondido en un almacén e ir directamente allí sin ninguna pista IC.\n❌ Leer en Discord que habrá un atraco y llevar a la policía allí \"por casualidad\".\n❌ Reconocer a alguien enmascarado porque reconoces la voz del jugador de otros roles.\n✅ Solo usar información que tu personaje obtuvo hablando con otros, viendo con sus ojos, etc."
+        },
+        {
+          title: "Power Gaming (PG)",
+          concept: "Hacer cosas que son imposibles o ilógicas en la vida real, aunque el juego te lo permita.",
+          gameExample: "❌ Recibir 5 disparos, caer al suelo, y 2 minutos después estar corriendo y saltando como si nada.\n❌ Llevar 10 rifles, 5 pistolas, 500 balas y un televisor en los bolsillos.\n❌ Conducir un coche con las ruedas destrozadas a 150km/h.\n❌ Hablar por radio sin sacar la radio o hacer ningún gesto.\n✅ Si te disparan, cojear, hablar con dolor, buscar ayuda médica."
+        },
+        {
+          title: "Deathmatch (DM)",
+          concept: "Matar a alguien sin razón, sin rolear antes, simplemente porque sí.",
+          gameExample: "❌ Ver a alguien caminando y dispararle porque \"te cayó mal\".\n❌ Matar a alguien porque te adelantó en el tráfico.\n✅ Tener un conflicto previo (te robó, amenazó a tu familia, debe dinero a tu organización) y tras rolear el conflicto, llegar a las manos."
+        },
+        {
+          title: "Vehicle Deathmatch (VDM)",
+          concept: "Usar tu coche como arma para atropellar gente intencionalmente.",
+          gameExample: "❌ Ver a un enemigo en la acera y subirte a la acera para atropellarlo.\n❌ Perseguir a alguien con el coche intentando atropellarlo.\n✅ Si alguien se pone DELANTE de tu coche a propósito para que no escapes, puedes intentar moverte y si lo golpeas es parte del rol.\n✅ Atropellos accidentales porque alguien cruzó sin mirar."
+        },
+        {
+          title: "Bug Abuse (BA)",
+          concept: "Aprovechar errores del juego para ganar ventaja injusta.",
+          gameExample: "❌ Usar un bug que te hace invisible para robar.\n❌ Usar un golpe especial que mata instantáneamente por un error de programación.\n❌ Atravesar paredes por un glitch para escapar de la policía.\n✅ Si encuentras un bug, reportarlo a los administradores sin usarlo."
+        }
+      ]
+    },
+    {
+      id: "commands",
+      title: "Comandos y Servicios",
+      color: "bg-green-500",
+      items: [
+        {
+          title: "/entorno",
+          concept: "Representa a los ciudadanos NPC que ven lo que está pasando y llaman a la policía.",
+          gameExample: "✅ /entorno Hay 4 personas enmascaradas con armas largas asaltando el banco. Visten de negro. Tienen 2 coches, un sedan azul y una camioneta blanca.\n❌ /entorno Hay gente mala aquí (muy vago)\n❌ Usar /entorno 30 minutos después de que terminó el crimen (debe ser durante o antes)\n❌ /entorno El nombre del streamer \"XxProGamer\" está robando (no puedes saber nombres así)"
+        },
+        {
+          title: "/auxilio",
+          concept: "Llamar a una ambulancia cuando necesitas ayuda médica.",
+          gameExample: "✅ Estás herido tras un accidente de coche y necesitas médicos.\n✅ Encuentras a alguien inconsciente en la calle.\n❌ Llamar a la ambulancia como broma.\n❌ Llamar 20 veces seguidas para molestar."
+        },
+        {
+          title: "/dados",
+          concept: "Dejar que la suerte decida cuando hay una disputa o acción incierta.",
+          gameExample: "Situación: ¿Puedo saltar esta valla?\n/do ¿Consigo saltar la valla?\n/dados - Si sale alto (60+): lo consigues. Si sale bajo: te caes"
+        }
+      ]
+    },
+    {
+      id: "death",
+      title: "Sistema de Muerte",
+      color: "bg-purple-500",
+      items: [
+        {
+          title: "Player Kill (PK)",
+          concept: "Tu personaje \"muere\" temporalmente y puede olvidar lo que pasó, dependiendo de si te reaniman o no.",
+          gameExample: "Escenario 1: Te disparan, caes al suelo, y un médico llega en 3 minutos y te reanima.\n✅ Recuerdas todo: quién te disparó, por qué, dónde.\n⚠️ NO puedes vengarte en las próximas 24 horas.\n\nEscenario 2: Te disparan, nadie te ayuda, te desangras y apareces en el hospital.\n❌ NO recuerdas nada de ese rol: ni quién te disparó, ni por qué, ni dónde estabas.\n✅ Puedes decir \"me desperté en el hospital, no sé qué me pasó\"."
+        },
+        {
+          title: "Revenge Kill (RK)",
+          concept: "Volver al lugar donde moriste para vengarte, ignorando que deberías haber perdido la memoria.",
+          gameExample: "❌ Te matan en un callejón, respawneas en el hospital, y vuelves directamente al callejón a buscar a quien te mató.\n❌ No recuerdas nada pero \"casualmente\" vas exactamente donde están tus asesinos.\n✅ Si no recuerdas nada, continúa tu vida normal, haz otras cosas, no vuelvas a esa zona."
+        },
+        {
+          title: "Player Kill Total (PKT)",
+          concept: "Cuando dejas la policía, olvidas toda la información policial que tenías.",
+          gameExample: "❌ Fuiste policía, dejaste el cuerpo, y ahora le dices a criminales dónde están las cámaras o qué investigaciones hay.\n❌ Reconoces a criminales que arrestaste cuando eras policía.\n✅ Puedes decir \"fui policía\" pero no recuerdas casos, personas investigadas, ni información interna.\n✅ Empiezas una nueva vida sin ese conocimiento."
+        },
+        {
+          title: "Character Kill (CK)",
+          concept: "Tu personaje muere permanentemente. Es el fin de esa historia.",
+          gameExample: "Tu personaje es ejecutado tras un juicio por crímenes graves.\n❌ Tu personaje ya no existe.\n❌ Pierdes todas tus propiedades, dinero, coches.\n❌ No puedes crear un \"hermano gemelo\" con la misma voz.\n✅ Creas un personaje completamente nuevo, diferente persona, diferente historia, diferente todo."
+        },
+        {
+          title: "CK al Límite",
+          concept: "Cuando decides conscientemente no valorar tu vida en una situación, si te matan, tu personaje muere para siempre.",
+          gameExample: "Situación: La policía te rodea, eres de una banda y decides no rendirte.\nDices: \"Nunca me atraparán vivo\" y empiezas a disparar.\nResultado:\n✅ Si ganas de alguna forma: no hay castigo\n❌ Si te matan: CK, tu personaje muere permanentemente\n\nDecisión inteligente: Solo hacer esto cuando estás dispuesto a perder el personaje."
+        }
+      ]
+    },
+    {
+      id: "environment",
+      title: "Rol de Entorno y Zonas",
+      color: "bg-yellow-500",
+      items: [
+        {
+          title: "Rol de Entorno (RDE)",
+          concept: "Aunque no veas a todos los ciudadanos en el juego, imagina que están ahí, viendo lo que haces.",
+          gameExample: "❌ Disparar a alguien en el centro de la ciudad a plena luz del día pensando que \"no hay nadie\".\n✅ Si cometes un crimen en público, asume que hay testigos (RDE) que pueden llamar a la policía.\n\nEjemplo de RDE fuerte:\n🏢 Comisaría: Imagina que está llena de policías aunque solo veas 3 jugadores. No puedes asaltarla porque \"solo hay 3\".\n🏥 Hospital: Lleno de médicos, enfermeras, pacientes, seguridad.\n🏪 Tiendas en zonas concurridas: Hay empleados, clientes, cámaras."
+        },
+        {
+          title: "Zonas Seguras Totales",
+          concept: "Lugares donde NO puedes comenzar peleas o crímenes porque son espacios públicos muy vigilados.",
+          gameExample: "❌ Entrar al hospital con máscara y arma para secuestrar a alguien.\n❌ Empezar una pelea en el gimnasio porque viste a tu enemigo.\n❌ Robar coches del concesionario.\n\n✅ Si llegas perseguido al hospital tras un rol previo, el rol puede continuar afuera, pero no dentro.\n✅ Si llevas máscara en zona segura, debes usar /entorno para explicar por qué (ej: vas a robar un banco y solo estás pasando)."
+        },
+        {
+          title: "Zonas Seguras por Uso",
+          concept: "Mientras estás usando un servicio (banco, tienda), nadie puede atacarte, es un momento neutral.",
+          gameExample: "❌ Esperar a alguien afuera del banco para secuestrarlo justo cuando sale, sin ningún rol previo.\n❌ Atacar a alguien mientras está comprando en una tienda.\n\n✅ Si tienes un conflicto previo con alguien, debes esperar a que termine su transacción Y esté en una zona donde sí se puede rolear conflicto.\n✅ Los atracos a bancos son la excepción: si hay un atraco en curso, el banco ya no es zona segura para los atracadores."
+        }
+      ]
+    },
+    {
+      id: "rules",
+      title: "Reglas de Conducta",
+      color: "bg-indigo-500",
+      items: [
+        {
+          title: "Valorar tu Vida",
+          concept: "Tu personaje quiere vivir. Nadie quiere morir. Actúa como lo harías en la vida real.",
+          gameExample: "❌ Hay 4 personas apuntándote con rifles. Sacas tu pistola e intentas matarlos a todos.\n❌ Saltar de un edificio de 10 pisos \"para escapar\".\n❌ Insultar a una banda criminal que tiene armas cuando estás indefenso.\n\n✅ Si te superan en número, te rindes.\n✅ Si te apuntan con un arma, obedeces.\n✅ Si estás herido gravemente, no peleas más, pides ayuda.\n✅ Piensas: \"¿Qué haría yo en la vida real para sobrevivir?\""
+        },
+        {
+          title: "Evadir Rol",
+          concept: "No puedes escapar de una situación de rol usando trucos del juego o desconectándote.",
+          gameExample: "❌ Te están persiguiendo y entras a tu casa para que no puedan seguirte.\n❌ Te están robando y guardas el coche en el garaje con F para que desaparezca.\n❌ Te van a arrestar y te desconectas del servidor.\n❌ Entras a zona segura corriendo para evitar que te atrapen.\n\n✅ Si necesitas irte URGENTE (emergencia real), escribe en el chat: \"Disculpen, emergencia OOC, debo irme\" y abre un ticket después.\n✅ Si se te cae internet, vuelve a entrar inmediatamente y busca a las personas para continuar el rol."
+        },
+        {
+          title: "Salir de Rol",
+          concept: "No romper la inmersión hablando de cosas fuera del juego mientras estás en medio de un rol.",
+          gameExample: "❌ En medio de un atraco decir \"Esta animación tiene mucho lag\" o \"Este streamer es muy bueno\".\n❌ Parar un rol para reportar a alguien. (Termina el rol primero, reporta después).\n\n✅ Si debes irte al baño, di IC: \"Disculpen, tengo que ir al baño\" y tu personaje se aleja.\n✅ Si necesitas hablar OOC, usa /msg o espera a que termine el rol.\n✅ Mantén la inmersión: habla siempre como tu personaje."
+        },
+        {
+          title: "Intervención en Rol Ajeno",
+          concept: "No meterte en situaciones de otros sin razón lógica.",
+          gameExample: "❌ Ves un tiroteo entre dos bandas y decides meterte a ayudar a uno sin conocerlos ni tener relación.\n❌ Ves un robo y intervienes sin ser policía, sin ser víctima, sin conocer a nadie involucrado.\n\n✅ Si eres amigo de la víctima, tiene sentido ayudar.\n✅ Si eres policía, es tu trabajo intervenir.\n✅ Si te pagan para proteger a alguien, tiene sentido.\n✅ Siempre pregúntate: \"¿Por qué MI PERSONAJE se involucraría en esto?\""
+        },
+        {
+          title: "Forzar Rol",
+          concept: "No obligar a otros a participar en tu historia sin que tenga sentido.",
+          gameExample: "❌ Acercarte a un desconocido y decirle \"Tú le debes dinero a mi jefe\" sin ningún contexto previo.\n❌ Inventar que alguien mató a tu hermano sin haber tenido ningún rol con esa persona antes.\n❌ Chocar tu coche contra alguien \"accidentalmente\" solo para iniciar una pelea.\n\n✅ Construir relaciones e historias gradualmente.\n✅ Si quieres conflicto con alguien, debe haber una razón que tu personaje sepa IC.\n✅ No todos los roles deben ser agresivos, la mayoría deben ser conversaciones, trabajos, negocios."
+        },
+        {
+          title: "Fair Play (FP)",
+          concept: "Jugar limpio, dar oportunidades a otros, no abusar de ventajas injustas.",
+          gameExample: "❌ Ser 20 personas atacando a 1 sin darle ninguna posibilidad de escapar o defenderse.\n❌ Usar un bug para ganar una pelea.\n❌ Tener información que tu personaje no debería tener y usarla para ganar.\n❌ No aceptar perder nunca: siempre encontrar excusas.\n\n✅ Si tu plan sale mal, acéptalo y rolea las consecuencias.\n✅ Si te atrapan, ve a prisión, no te quejes OOC.\n✅ Dale a otros una oportunidad justa de rolear su parte.\n✅ Diviértete ganando y perdiendo."
+        },
+        {
+          title: "Flood y Spam",
+          concept: "No llenar el chat con mensajes repetitivos o innecesarios.",
+          gameExample: "❌ Escribir \"JAJAJAJA\" 20 veces seguidas.\n❌ Copiar y pegar el mismo mensaje muchas veces.\n❌ Promover tu canal de Twitch/YouTube en el chat del servidor.\n\n✅ Escribe mensajes claros y con propósito.\n✅ Si quieres reír, un \"jaja\" o dos es suficiente.\n✅ Promociona tu contenido en lugares apropiados, no en el juego."
+        }
+      ]
+    },
+    {
+      id: "vehicles",
+      title: "Roles con Vehículos",
+      color: "bg-orange-500",
+      items: [
+        {
+          title: "Roles Agresivos desde Vehículo",
+          concept: "Los tiroteos desde vehículos tienen reglas especiales para ser realistas.",
+          gameExample: "❌ Conduces tu coche y mientras manejas, disparas por la ventana matando a alguien.\n❌ Dos coches en movimiento disparándose para matarse.\n❌ Desde tu coche en movimiento, disparas a matar a un peatón.\n\n✅ Si quieres disparar como conductor, para el coche completamente.\n✅ Los pasajeros SÍ pueden disparar en movimiento (es más realista).\n✅ Coche vs Coche: solo pueden disparar a la carrocería (para detener el coche), no a los ocupantes para matarlos.\n✅ Coche vs Peatón: no disparar a matar, solo para asustar o advertir.\n\nEjemplo realista: Persecución → Paras el coche → Sales → Tiroteo a pie."
+        }
+      ]
+    },
+    {
+      id: "identity",
+      title: "Identidad y Reconocimiento",
+      color: "bg-pink-500",
+      items: [
+        {
+          title: "DNI",
+          concept: "Tu personaje siempre lleva identificación, como en la vida real.",
+          gameExample: "❌ La policía te pide identificación y dices \"No llevo DNI\".\n❌ Crear un personaje llamado \"xXSniperProXx\" o \"ElMejor123\".\n\n✅ Siempre llevas tu DNI/identificación.\n✅ Usa nombres realistas: Juan García, María López, Robert Smith.\n✅ Si te arrestan, la policía puede identificarte."
+        },
+        {
+          title: "Reconocimiento de Personas",
+          concept: "No puedes reconocer a alguien solo por la voz si lleva máscara o cambió su apariencia.",
+          gameExample: "❌ Alguien lleva máscara completa y dices \"Sé que eres Juan porque reconozco tu voz\".\n❌ Tu enemigo se cambió el color de pelo, la ropa y el estilo, pero lo reconoces \"porque sé quién es el jugador\".\n\n✅ Si alguien lleva máscara: no lo reconoces, punto.\n✅ Si alguien cambió su apariencia drásticamente: no lo reconoces inmediatamente.\n✅ Si mantiene la misma apariencia y lo viste sin máscara antes: puedes sospechar que es la misma persona y actuar con cautela.\n\nEjemplo: Ayer te robó alguien con camiseta roja y jeans. Hoy ves a alguien con camiseta roja y jeans similares. Puedes decir IC: \"Este tipo se parece al que me robó ayer, voy a tener cuidado\"."
+        },
+        {
+          title: "Hacerse Pasar por Facciones Legales",
+          concept: "No puedes disfrazarte de policía, médico u otros servicios públicos.",
+          gameExample: "❌ Usar uniforme de policía para detener gente.\n❌ Usar un coche de policía robado para hacer paradas de tráfico falsas.\n❌ Vestirte de médico para entrar al hospital y secuestrar a alguien.\n❌ Decir \"Soy del FBI\" para intimidar a alguien.\n\n✅ Solo los policías reales pueden usar uniformes y coches policiales.\n✅ Solo los médicos reales pueden usar uniformes médicos.\n✅ Si robas un coche policial, no lo uses para hacerte pasar por policía, solo úsalo como transporte.\n\n⚠️ Esta regla es MUY seria y se castiga duramente."
+        }
+      ]
+    }
+  ];
+
+    function renderSections(filteredSections) {
+      const container = document.getElementById('sectionsContainer');
+      if (!filteredSections || filteredSections.length === 0) {
+        container.innerHTML = `<div style="text-align:center;padding:2rem;background:#1e293b;border:1px solid #334155;border-radius:0.5rem;">🚫 No se encontraron resultados</div>`;
+        return;
+      }
+      container.innerHTML = filteredSections.map(section => `
+        <div class="section" data-id="${section.id}">
+          <div class="section-header" onclick="toggleSection('${section.id}')">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <div style="width:40px;height:40px;background:#334155;border-radius:8px;display:flex;align-items:center;justify-content:center;"></div>
+              <div>
+                <div style="font-weight:700;font-size:1.1rem;">${section.title}</div>
+                <div style="color:#94a3b8;font-size:0.85rem;">${section.items.length} items</div>
+              </div>
+            </div>
+            <div style="font-size:1.25rem;color:#94a3b8;">▼</div>
+          </div>
+          <div class="section-content">
+            ${section.items.map(item => `
+              <div class="item">
+                <div class="item-title">${item.title}</div>
+                ${item.concept ? `
+                <div class="info-block concept">
+                  <div class="info-block-content">${item.concept}</div>
+                </div>` : ''}
+                ${item.gameExample ? `
+                <div class="info-block game-example">
+                  <div class="info-block-title">Ejemplos en el juego</div>
+                  <div class="info-block-content">${item.gameExample}</div>
+                </div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSection(id) {
+      const el = document.querySelector(`[data-id="${id}"]`);
+      if (!el) return;
+      el.classList.toggle('expanded');
+    }
+
+    function filterSections(term) {
+      const lower = (term || '').toLowerCase();
+      const filtered = sections.map(s => ({...s, items: s.items.filter(i => (
+        (i.title && i.title.toLowerCase().includes(lower)) ||
+        (i.concept && i.concept.toLowerCase().includes(lower)) ||
+        (i.gameExample && i.gameExample.toLowerCase().includes(lower))
+      ))})).filter(s => s.items && s.items.length > 0);
+      renderSections(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => filterSections(e.target.value));
+    // Initial render
+    renderSections(sections);
+  </script>
+</body>
+</html>
